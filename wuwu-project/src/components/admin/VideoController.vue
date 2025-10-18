@@ -145,8 +145,8 @@
           </el-select>
         </el-form-item>
 
-        <el-form-item label="声优" prop="cast">
-          <el-input v-model="animeForm.cast" type="textarea" :rows="3" placeholder="请输入声优信息，用逗号分隔"></el-input>
+        <el-form-item label="声优" prop=" characterVoice">
+          <el-input v-model="animeForm.characterVoice" type="textarea" :rows="3" placeholder="请输入声优信息，用逗号分隔"></el-input>
         </el-form-item>
 
         <el-form-item label="简介" prop="description">
@@ -313,7 +313,7 @@ export default {
         year: "",
         studio: "",
         genres: [],
-        cast: "",
+        characterVoice: "",
         description: "",
         cover: ""
       },
@@ -342,6 +342,7 @@ export default {
       currentUploadSize: 0,
       totalUploadSize: 0,
       submitLoading: false,
+      hasCover: false,
       
       // 选项数据
       genreOptions: [
@@ -401,6 +402,9 @@ export default {
     
     episodeDialogTitle() {
       return this.episodeForm.id ? '编辑剧集' : '添加剧集';
+    },
+    hasActualCover() {
+      return !!this.animeForm.cover;
     }
   },
   
@@ -501,11 +505,12 @@ async fetchTableData() {
         year: "",
         studio: "",
         genres: [],
-        cast: "",
+        characterVoice: "",
         description: "",
         cover: ""
       };
       this.coverUploadProgress = 0;
+      this.hasCover = false;  // 重置时也将 hasCover 设为 false
       if (this.$refs.animeForm) {
         this.$refs.animeForm.resetFields();
       }
@@ -520,7 +525,7 @@ async fetchTableData() {
             const formData = {
               ...this.animeForm,
               genres: this.animeForm.genres.join(','),
-              year: this.animeForm.year ? parseInt(this.animeForm.year) : null
+              year: this.animeForm.year ? parseInt(this.animeForm.year) : null,
             };
             
             let response;
@@ -530,7 +535,10 @@ async fetchTableData() {
 
             } else {
               // 新增
-              response = await adminRequest.post('/video/add', formData);
+              response = await adminRequest.post('/video/add', {
+                anime:formData,
+                hasCover:this.hasActualCover  
+              });
 
             }
             
@@ -541,11 +549,11 @@ async fetchTableData() {
                 this.fetchTableData();
               }, 1000);
             } else {
-              this.$message.error(response.data?.message || '操作失败');
+              this.$message.error(response.data?.message || '操作失败，请重试');
             }
           } catch (error) {
             console.error('提交失败:', error);
-            this.$message.error(response.data?.message ||'操作失败');
+            this.$message.error(response.data?.message ||'操作失败，请重试');
           } finally {
             this.submitLoading = false;
           }
@@ -627,9 +635,11 @@ async fetchTableData() {
         
         // 3. 上传成功，设置封面URL
         this.animeForm.cover = uploadData.fileKey;
+        this.hasCover = true;
         this.$message.success('封面上传成功');
         
       } catch (error) {
+        this.hasCover = false;
         console.error('封面上传失败:', error);
         this.$message.error('封面上传失败: ' + (error.response?.data?.message || error.message));
       } finally {
@@ -736,7 +746,7 @@ async fetchTableData() {
             this.fetchEpisodeData(this.currentAnime.animeId);
           } catch (error) {
             console.error('提交失败:', error);
-            this.$message.error('操作失败');
+            this.$message.error('操作失败，请重试');
           }
         }
       });
