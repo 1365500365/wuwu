@@ -79,6 +79,9 @@
 
 <script>
 import NavView from '@/components/common/NavView.vue';
+import { formatNumber } from '@/utils/formatters';
+import { handleImageError } from '@/utils/image';
+import { getRandomTags } from '@/utils/mockData';
 
 export default {
   components: {
@@ -174,9 +177,7 @@ export default {
     },
 
     getRandomTags(allTags) {
-      const tagCount = Math.floor(Math.random() * 4) + 2; // 2-5个标签
-      const shuffled = [...allTags].sort(() => 0.5 - Math.random());
-      return shuffled.slice(0, tagCount);
+      return getRandomTags(allTags);
     },
 
     getRankClass(rank) {
@@ -216,11 +217,7 @@ export default {
       }
     },
 
-    formatNumber(num) {
-      if (num >= 100000000) return (num / 100000000).toFixed(1) + '亿';
-      if (num >= 10000) return (num / 10000).toFixed(1) + '万';
-      return num.toString();
-    },
+    formatNumber,
 
     goToDetail(item) {
       // 提取真实的动画ID（去掉类型前缀）
@@ -228,9 +225,7 @@ export default {
       this.$router.push(`/anime/${realId}`);
     },
 
-    handleImageError(event) {
-      event.target.src = require('../../assets/load-failed.png');
-    }
+    handleImageError
   }
 }
 </script>

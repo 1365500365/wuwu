@@ -210,6 +210,7 @@
 <script>
 import axios from 'axios';
 import NavView from '../../components/common/NavView.vue';
+import { handleImageError } from '@/utils/image';
 
 export default {
   components: { NavView },
@@ -553,9 +554,7 @@ export default {
       this.$router.push(`/anime/${item.id}`);
     },
     
-    handleImageError(event) {
-      event.target.src =require('@/assets/load-failed.png');//默认路径
-    }
+    handleImageError
   }
 }
 </script>

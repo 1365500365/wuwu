@@ -15,6 +15,7 @@
 </template>
 
 <script>
+import { validateFileBeforeUpload } from '@/utils/upload';
 
 export default {
     name: 'Upload',
@@ -25,15 +26,17 @@ export default {
             this.$message.success('上传成功')
         },
         beforeUpload(file) {
-            const isMp4 = file.type === 'video/mp4'
-            const isLt500M = file.size / 1024 / 1024 < 500
-            if (!isMp4) {
-                this.$message.error('只能上传mp4文件')
+            const result = validateFileBeforeUpload(file, {
+                accept: 'video/',
+                maxSizeMB: 500,
+                typeError: '只能上传mp4文件',
+                sizeError: '文件大小不能超过500M'
+            });
+            if (!result.valid) {
+                this.$message.error(result.message);
+                return false;
             }
-            if (!isLt500M) {
-                this.$message.error('文件大小不能超过500M')
-            }
-            return isMp4 && isLt500M
+            return true;
         },
     }
 }

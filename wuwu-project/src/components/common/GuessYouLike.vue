@@ -39,6 +39,9 @@
 </template>
 
 <script>
+import { coverPaddingTop } from '@/utils/formatters';
+import { handleImageError } from '@/utils/image';
+
 export default {
   name: 'GuessYouLike',
   props: {
@@ -84,17 +87,7 @@ export default {
       return '/anime/index' // 修改：指向统一的索引页
     },
     coverPaddingTop() {
-      const r = this.coverRatio
-      if (typeof r === 'number') return r + '%'
-      if (typeof r === 'string') {
-        if (r.endsWith('%')) return r
-        const parts = r.split(':').map(Number)
-        if (parts.length === 2 && parts[0] > 0 && parts[1] > 0) {
-          const [w, h] = parts
-          return (h / w * 100).toFixed(6) + '%'
-        }
-      }
-      return '56.25%' // 兜底 16:9
+      return coverPaddingTop(this.coverRatio)
     }
   },
   methods: {
@@ -139,9 +132,7 @@ export default {
       });
     },
     
-    handleImageError(event) {
-      event.target.src = require('../../assets/load-failed.png');
-    }
+    handleImageError
   },
   mounted() {
     this.items = Array.isArray(this.data) && this.data.length ? this.data : this.buildFallbackData()

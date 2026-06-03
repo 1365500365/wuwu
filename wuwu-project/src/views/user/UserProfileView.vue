@@ -214,8 +214,9 @@
 
 <script>
 import NavView from '@/components/common/NavView.vue';
-import parseJwt from '@/utils/parseJwt'; // 导入解析JWT的函数
+import parseJwt from '@/utils/parseJwt';
 import { userRequest } from '@/utils/request';
+import { formatNumber, formatDate } from '@/utils/formatters';
 
 export default {
   components: {
@@ -506,20 +507,8 @@ export default {
       this.updateTabCounts();
     },
 
-    formatNumber(num) {
-      // 添加检查确保num是有效数字
-      if (num === undefined || num === null || isNaN(num)) {
-        return '0';
-      }
-      
-      if (num >= 10000) return (num / 10000).toFixed(1) + '万';
-      return num.toString();
-    },
-
-    formatDate(date) {
-      console.log(new Date(date).toLocaleDateString('zh-CN'));
-      return new Date(date).toLocaleDateString('zh-CN');
-    },
+    formatNumber,
+    formatDate,
 
     formatTime(date) {
       return new Date(date).toLocaleString('zh-CN');

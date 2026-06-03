@@ -277,6 +277,9 @@
 <script>
 import { adminRequest } from '@/utils/request';
 import axios from 'axios';
+import { formatFileSize } from '@/utils/formatters';
+import { cleanEmptyParams } from '@/utils/params';
+import { validateFileBeforeUpload } from '@/utils/upload';
 /* eslint-disable */
 export default {
   name: "VideoController",
@@ -422,11 +425,7 @@ async fetchTableData() {
     };
     
     // 清除空参数
-    Object.keys(params).forEach(key => {
-      if (params[key] === null || params[key] === '') {
-        delete params[key];
-      }
-    });
+    cleanEmptyParams(params);
     
     // 获取动画列表
     const response = await adminRequest.get("video/list", { params });
@@ -585,15 +584,14 @@ async fetchTableData() {
     
     // 封面上传前验证
     beforeCoverUpload(file) {
-      const isImage = file.type.startsWith('image/');
-      const isLt5M = file.size / 1024 / 1024 < 5;
-      
-      if (!isImage) {
-        this.$message.error('封面只能是图片格式!');
-        return false;
-      }
-      if (!isLt5M) {
-        this.$message.error('封面图片大小不能超过 5MB!');
+      const result = validateFileBeforeUpload(file, {
+        accept: 'image/',
+        maxSizeMB: 5,
+        typeError: '封面只能是图片格式!',
+        sizeError: '封面图片大小不能超过 5MB!'
+      });
+      if (!result.valid) {
+        this.$message.error(result.message);
         return false;
       }
       return true;
@@ -780,18 +778,16 @@ async fetchTableData() {
     
     // 视频上传前验证
     beforeVideoUpload(file) {
-      const isVideo = file.type.startsWith('video/');
-      const isLt2G = file.size / 1024 / 1024 / 1024 < 2;
-      
-      if (!isVideo) {
-        this.$message.error('只能上传视频文件!');
+      const result = validateFileBeforeUpload(file, {
+        accept: 'video/',
+        maxSizeMB: 2048,
+        typeError: '只能上传视频文件!',
+        sizeError: '视频文件大小不能超过 2GB!'
+      });
+      if (!result.valid) {
+        this.$message.error(result.message);
         return false;
       }
-      if (!isLt2G) {
-        this.$message.error('视频文件大小不能超过 2GB!');
-        return false;
-      }
-      
       return true;
     },
     
@@ -850,14 +846,7 @@ async fetchTableData() {
       }
     },
     
-    // 格式化文件大小
-    formatFileSize(bytes) {
-      if (bytes === 0) return '0 B';
-      const k = 1024;
-      const sizes = ['B', 'KB', 'MB', 'GB'];
-      const i = Math.floor(Math.log(bytes) / Math.log(k));
-      return parseFloat((bytes / Math.pow(k, i)).toFixed(2)) + ' ' + sizes[i];
-    }
+    formatFileSize
   },
   
   mounted() {

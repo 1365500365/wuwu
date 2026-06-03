@@ -62,6 +62,7 @@
 
 <script>
 import { adminRequest } from "@/utils/request";
+import { cleanEmptyParams } from '@/utils/params';
 
 const GENDER_MAP = {
     '1': '男',
@@ -145,11 +146,7 @@ export default {
                     StartDate: this.searchForm.registerTime[0],
                     EndDate: this.searchForm.registerTime[1],
                 };
-                Object.keys(params).forEach(key => {
-                    if (params[key] === '' || params[key] === null || params[key] === undefined) {
-                        delete params[key];
-                    }
-                });
+                cleanEmptyParams(params);
                 //模拟请求数据
                 //const response = await axios.get("https://apifoxmock.com/m1/5850093-5535974-default/user/getById", { params }); 
                 console.log('请求参数:', params);

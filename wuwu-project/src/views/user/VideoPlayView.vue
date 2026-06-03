@@ -217,6 +217,7 @@
 <script>
 import NavView from '@/components/common/NavView.vue';
 import axios from 'axios';
+import { formatFileSize, formatDate } from '@/utils/formatters';
 
 export default {
   components: {
@@ -658,13 +659,7 @@ export default {
       return `${minutes.toString().padStart(2, '0')}:${remainingSeconds.toString().padStart(2, '0')}`;
     },
 
-    formatFileSize(bytes) {
-      if (!bytes) return '0 B';
-      const k = 1024;
-      const sizes = ['B', 'KB', 'MB', 'GB', 'TB'];
-      const i = Math.floor(Math.log(bytes) / Math.log(k));
-      return parseFloat((bytes / Math.pow(k, i)).toFixed(2)) + ' ' + sizes[i];
-    },
+    formatFileSize,
 
     formatDuration(seconds) {
       if (!seconds) return '';
@@ -680,10 +675,7 @@ export default {
       }
     },
 
-    formatDate(date) {
-      if (!date) return '';
-      return new Date(date).toLocaleString('zh-CN');
-    },
+    formatDate,
 
     getVideoThumbnail(video) {
       // 如果有缩略图URL则使用，否则使用占位图
