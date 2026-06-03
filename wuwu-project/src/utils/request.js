@@ -42,7 +42,6 @@ adminRequest.interceptors.request.use(
     const adminToken = localStorage.getItem('adminToken');
     const cleanAdminToken = cleanToken(adminToken);
     if (cleanAdminToken) {
-      console.log('adminToken', cleanAdminToken);
       config.headers['Authorization'] = `Bearer ${cleanAdminToken}`;
     }
     return config;

@@ -126,7 +126,7 @@
 
 <script>
 import NavView from '../../components/common/NavView.vue';
-import axios from 'axios';
+import { userRequest } from '@/utils/request';
 
 
 export default {
@@ -236,12 +236,9 @@ export default {
       
       this.loading = true;
       try {
-        const response = await axios.get('http://localhost:7071/search', 
+        const response = await userRequest.get('/search', 
           { params: { keyword: this.searchKeyword,page: this.currentPage, size: this.pageSize } });
-        console.log('完整响应:', response);
-        console.log('响应数据:', response.data.data);
         this.searchResult = this.transformSearchResults(response.data.data);
-        console.log('搜索结果:', this.searchResult);
         this.totalResults = response.data.data.total;
         this.currentPage = 1;
       } catch (error) {

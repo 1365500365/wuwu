@@ -27,7 +27,7 @@
 </template>
 
 <script>
-import axios from 'axios';
+import { adminRequest } from '@/utils/request';
 
 export default {
   name: "adminLogin",
@@ -55,14 +55,12 @@ export default {
     async handleLogin() {
       this.$refs.form.validate(async (valid) => {
         if (valid) {
-          const response = await axios.post('http://localhost:7070/login', {
+          const response = await adminRequest.post('/login', {
           adminName: this.form.adminName,
           password: this.form.password
         })
           if (response.data.code === 200) {
-            // 登录成功，保存token并跳转到首页
             localStorage.setItem('adminToken', response.data.data);
-            console.log(localStorage.getItem('adminToken'));
             this.$message.success('登录成功');
             this.$router.push('/admin');
           }

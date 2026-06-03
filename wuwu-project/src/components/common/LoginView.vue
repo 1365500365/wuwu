@@ -33,7 +33,7 @@
 </template>
 
 <script>
-import axios from 'axios';
+import { userRequest } from '@/utils/request';
 export default {
     name: 'LoginView',
     data() {
@@ -52,26 +52,23 @@ export default {
             this.dialogVisible = false;
         },
         register(userName, password) {
-            console.log('register');
-            axios.post('http://localhost:7071/register', {
+            userRequest.post('/register', {
                 userName,
                 password
-            }).then(res => {
-                console.log(res);
-            }).catch(err => {
-                console.log(err);
+            }).then(() => {
+                this.loginError = null;
+            }).catch(() => {
+                this.loginError = '注册失败，请稍后重试';
             });
         },
 
         login(userName, password) {
-            console.log('login');
-            axios.post('http://localhost:7071/login',
+            userRequest.post('/login',
                 {
                     userName,
                     password
                 }
             ).then(res => {
-                console.log(res);
                 if (res.data.success) {
                     this.dialogVisible = false;
                     localStorage.setItem('token', res.data.token);
@@ -80,8 +77,8 @@ export default {
                 }
 
             }
-            ).catch(err => {
-                console.log(err);
+            ).catch(() => {
+                this.loginError = '登录失败，请稍后重试';
             });
         }
 
