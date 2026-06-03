@@ -113,7 +113,8 @@ router.beforeEach((to,_from,next) => {
       next('/adminLogin')
     } else {
       const decodedToken = parseJwt(token)
-      if (decodedToken.exp < Date.now() / 1000) {
+      if (!decodedToken || decodedToken.exp < Date.now() / 1000) {
+        localStorage.removeItem('adminToken')
         next('/adminLogin')
       } else {
         next()

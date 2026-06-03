@@ -58,8 +58,15 @@ export default {
                 password
             }).then(res => {
                 console.log(res);
+                if (res.data.success || res.data.code === 1) {
+                    this.loginError = null;
+                    alert('注册成功，请登录');
+                } else {
+                    this.loginError = res.data.msg || '注册失败，请稍后重试';
+                }
             }).catch(err => {
-                console.log(err);
+                console.error('注册请求失败:', err);
+                this.loginError = '网络错误，请稍后重试';
             });
         },
 
@@ -76,12 +83,13 @@ export default {
                     this.dialogVisible = false;
                     localStorage.setItem('token', res.data.token);
                 } else {
-                    this.loginError = res.data.msg;
+                    this.loginError = res.data.msg || '登录失败，请检查账号密码';
                 }
 
             }
             ).catch(err => {
-                console.log(err);
+                console.error('登录请求失败:', err);
+                this.loginError = '网络错误，请稍后重试';
             });
         }
 

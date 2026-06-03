@@ -65,6 +65,9 @@ export default {
         // 模拟 API 请求获取数据
         // 实际项目中应该替换为真实的 API 调用
         const response = await fetch('http://127.0.0.1:4523/m2/5899396-5586252-default/333836185');
+        if (!response.ok) {
+          throw new Error(`HTTP error: ${response.status}`);
+        }
         const data = await response.json();
         this.coverItems = data;
       } catch (error) {

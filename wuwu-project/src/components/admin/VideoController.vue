@@ -553,7 +553,7 @@ async fetchTableData() {
             }
           } catch (error) {
             console.error('提交失败:', error);
-            this.$message.error(response.data?.message ||'操作失败，请重试');
+            this.$message.error(error.response?.data?.message || '操作失败，请重试');
           } finally {
             this.submitLoading = false;
           }

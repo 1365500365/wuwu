@@ -6,10 +6,10 @@ import parseJwt from '../utils/parseJwt'
 Vue.use(Vuex)
 //初始化管理员信息
 const savedAdminToken = localStorage.getItem('adminToken')
-const initialAdminInfo = savedAdminToken ? parseJwt(savedAdminToken) : {}
+const initialAdminInfo = (savedAdminToken ? parseJwt(savedAdminToken) : null) || {}
 //初始化用户信息
 const savedUserToken = localStorage.getItem('token')
-const initialUserInfo = savedUserToken ? parseJwt(savedUserToken) : {}
+const initialUserInfo = (savedUserToken ? parseJwt(savedUserToken) : null) || {}
 
 const store = new Vuex.Store({
   
