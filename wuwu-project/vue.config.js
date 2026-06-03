@@ -7,9 +7,7 @@ module.exports = defineConfig({
     client: {
       webSocketURL: 'ws://0.0.0.0:7000/ws',
     },
-    headers: {
-      'Access-Control-Allow-Origin': '*',
-    },
+
     // 添加代理配置
     proxy: {
       '/api/admin': {

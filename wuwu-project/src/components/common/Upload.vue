@@ -3,7 +3,7 @@
         <el-upload 
         class="upload-demo" 
         drag 
-        action="localhost:7071/upload" 
+        action="/api/user/upload" 
         :before-upload="beforeUpload"
         :on-success="handleSuccess" 
         multiple>

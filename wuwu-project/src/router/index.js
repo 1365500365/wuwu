@@ -84,6 +84,7 @@ const routes = [
     path:'/profile',
     name:'profile',
     component:()=>import('@/views/user/UserProfileView.vue'),
+    meta: { requiresAuth: true },
   },
   {
     path:'/detail/:id',
@@ -108,23 +109,36 @@ router.beforeEach((to,_from,next) => {
   //管理员login验证
   if (to.path === '/admin') {
     const token = localStorage.getItem('adminToken')
-    console.log(token)
     if (!token || token === 'null') {
       next('/adminLogin')
-    } else {
-      const decodedToken = parseJwt(token)
-      if (decodedToken.exp < Date.now() / 1000) {
-        next('/adminLogin')
-      } else {
-        next()
-      }
+      return
     }
-  } else {
+    const decodedToken = parseJwt(token)
+    if (!decodedToken || decodedToken.exp < Date.now() / 1000) {
+      localStorage.removeItem('adminToken')
+      next('/adminLogin')
+      return
+    }
     next()
+    return
   }
 
   //用户login验证
+  if (to.meta && to.meta.requiresAuth) {
+    const userToken = localStorage.getItem('token')
+    if (!userToken || userToken === 'null') {
+      next('/home')
+      return
+    }
+    const decodedUserToken = parseJwt(userToken)
+    if (!decodedUserToken || decodedUserToken.exp < Date.now() / 1000) {
+      localStorage.removeItem('token')
+      next('/home')
+      return
+    }
+  }
 
+  next()
 })
 
 export default router

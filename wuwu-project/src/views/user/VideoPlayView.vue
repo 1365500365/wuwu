@@ -216,7 +216,7 @@
 </template>
 <script>
 import NavView from '@/components/common/NavView.vue';
-import axios from 'axios';
+import { adminRequest } from '@/utils/request';
 
 export default {
   components: {
@@ -267,7 +267,7 @@ export default {
       ],
 
       // API基础地址
-      apiBaseUrl: 'http://localhost:7070'
+      apiBaseUrl: ''
     }
   },
   computed: {
@@ -302,7 +302,7 @@ export default {
       const videoId = this.$route.params.videoId;
 
       try {
-        const response = await axios.get(`${this.apiBaseUrl}/api/video/${videoId}`);
+        const response = await adminRequest.get(`/api/video/${videoId}`);
 
         if (response.data && response.data.code === 200) {
           this.videoData = response.data.data;
@@ -332,7 +332,7 @@ export default {
     // 加载相关视频
     async loadRelatedVideos() {
       try {
-        const response = await axios.get(`${this.apiBaseUrl}/api/video/list`, {
+        const response = await adminRequest.get(`/api/video/list`, {
           params: { page: 1, size: 10 }
         });
 

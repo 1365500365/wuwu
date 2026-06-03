@@ -147,10 +147,9 @@
 </template>
 
 <script>
-import axios from 'axios'
 import { authUtils } from '@/utils/auth'
 import parseJwt from '@/utils/parseJwt'
-import {userRequest } from '@/utils/request';
+import { userRequest } from '@/utils/request';
 
 export default {
   name: 'LoginModal',
@@ -324,7 +323,7 @@ export default {
         return;
       }
       
-      axios.post('http://localhost:7071/sendCode', { email: this.form.email })
+      userRequest.post('/sendCode', { email: this.form.email })
         .then(response => {
           if (response.data.code === 1) {
             this.successMessage = response.data.msg ||'验证码已发送，请注意查收';
@@ -384,7 +383,7 @@ export default {
     async handleLogin() {
       this.loading = true;
       try {
-        const response = await axios.post('http://localhost:7071/login', {
+        const response = await userRequest.post('/login', {
           userName: this.form.userName,
           password: this.form.password
         });
@@ -425,7 +424,7 @@ export default {
       }
       
       try {
-        const response = await userRequest.post('http://localhost:7071/register', {
+        const response = await userRequest.post('/register', {
           userName: this.form.userName,
           password: this.form.password,
           email: this.form.email,
