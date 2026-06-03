@@ -41,6 +41,8 @@
 </template>
 
 <script>
+import { coverPaddingTop } from '@/utils/formatters';
+
 export default {
   name: 'GuessYouLike',
   props: {
@@ -82,17 +84,7 @@ export default {
       return '/anime/more'
     },
     coverPaddingTop() {
-      const r = this.coverRatio
-      if (typeof r === 'number') return r + '%'
-      if (typeof r === 'string') {
-        if (r.endsWith('%')) return r
-        const parts = r.split(':').map(Number)
-        if (parts.length === 2 && parts[0] > 0 && parts[1] > 0) {
-          const [w, h] = parts
-          return (h / w * 100).toFixed(6) + '%'
-        }
-      }
-      return '56.25%' // 兜底 16:9
+      return coverPaddingTop(this.coverRatio)
     }
   },
   methods: {

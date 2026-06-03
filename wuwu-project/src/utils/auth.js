@@ -1,3 +1,5 @@
+import parseJwt from './parseJwt'
+
 // 认证工具函数
 export const authUtils = {
   // 获取token
@@ -22,14 +24,11 @@ export const authUtils = {
     return !!token && !this.isTokenExpired(token)
   },
 
-  // 检查token是否过期（简单实现）
+  // 检查token是否过期
   isTokenExpired(token) {
-    try {
-      const payload = JSON.parse(atob(token.split(".")[1]))
-      return payload.exp * 1000 < Date.now()
-    } catch {
-      return true
-    }
+    const payload = parseJwt(token)
+    if (!payload || !payload.exp) return true
+    return payload.exp * 1000 < Date.now()
   },
 
   // 获取用户信息

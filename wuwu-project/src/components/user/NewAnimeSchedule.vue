@@ -73,6 +73,10 @@
 </template>
 
 <script>
+import { coverPaddingTop } from '@/utils/formatters';
+import { handleImageError } from '@/utils/image';
+import { ANIME_STYLES } from '@/utils/mockData';
+
 export default {
   name: 'NewAnimeSchedule',
   props: {
@@ -116,17 +120,7 @@ export default {
     },
     // 封面比例
     coverPaddingTop() {
-      const r = this.coverRatio
-      if (typeof r === 'number') return r + '%'
-      if (typeof r === 'string') {
-        if (r.endsWith('%')) return r
-        const parts = r.split(':').map(Number)
-        if (parts.length === 2 && parts[0] > 0 && parts[1] > 0) {
-          const [w, h] = parts
-          return (h / w * 100).toFixed(6) + '%'
-        }
-      }
-      return '56.25%' // 兜底 16:9
+      return coverPaddingTop(this.coverRatio)
     }
   },
   methods: {
@@ -168,8 +162,6 @@ export default {
     
     // 构建示例数据（与GuessYouLike.vue保持一致）
     buildFallbackData() {
-      const styles = ['原创', '漫画改', '小说改', '热血', '穿越', '奇幻', '战斗', '搞笑', '日常', '科幻', '萌系', '治愈', '校园', '少儿', '恋爱', '少女', '魔法', '冒险', '历史', '机战', '运动', '励志', '音乐', '推理', '美食', '偶像', '职场'];
-      
       // 为不同星期创建视频数据
       const dayMapping = {
         'Monday': ['原创', '热血', '校园'],
@@ -192,7 +184,7 @@ export default {
           year: 2015 + (i % 10),
           rating: (7 + Math.random() * 3).toFixed(1),
           status: i % 3 === 0 ? 'completed' : 'ongoing',
-          tags: styles.slice(i % 3, (i % 3) + 2), // 每个项目2个标签
+          tags: ANIME_STYLES.slice(i % 3, (i % 3) + 2), // 每个项目2个标签
           popularity: Math.floor(Math.random() * 50000),
           createTime: new Date(Date.now() - Math.random() * 365 * 24 * 60 * 60 * 1000).toISOString(),
           badge: i % 3 === 0 ? '完结' : `第${i % 50 + 1}话`,
@@ -205,9 +197,7 @@ export default {
       });
     },
     
-    handleImageError(event) {
-      event.target.src = require('../../assets/load-failed.png');
-    }
+    handleImageError
   },
   mounted() {
     this.items = Array.isArray(this.data) && this.data.length ? this.data : this.buildFallbackData()

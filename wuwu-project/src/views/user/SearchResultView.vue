@@ -127,6 +127,7 @@
 <script>
 import NavView from '../../components/common/NavView.vue';
 import axios from 'axios';
+import { handleImageError } from '@/utils/image';
 
 
 export default {
@@ -314,9 +315,7 @@ export default {
       window.open(url.href, '_blank');
     },
     
-    handleImageError(event) {
-      event.target.src = require('../../assets/load-failed.png');
-    }
+    handleImageError
   }
 }
 </script>

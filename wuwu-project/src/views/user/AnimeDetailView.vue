@@ -235,6 +235,7 @@
 
 <script>
 import NavView from '@/components/common/NavView.vue';
+import { formatNumber, formatDate } from '@/utils/formatters';
 
 export default {
   components: {
@@ -364,15 +365,8 @@ export default {
       });
     },
 
-    formatNumber(num) {
-      if (num >= 100000000) return (num / 100000000).toFixed(1) + '亿';
-      if (num >= 10000) return (num / 10000).toFixed(1) + '万';
-      return num.toString();
-    },
-
-    formatDate(date) {
-      return new Date(date).toLocaleDateString('zh-CN');
-    },
+    formatNumber,
+    formatDate,
 
     toggleFollow() {
       this.isFollowed = !this.isFollowed;
