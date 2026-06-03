@@ -35,7 +35,14 @@ export const authUtils = {
   // 获取用户信息
   getUserInfo() {
     const userInfo = localStorage.getItem("userInfo")
-    return userInfo ? JSON.parse(userInfo) : null
+    if (!userInfo) return null
+    try {
+      return JSON.parse(userInfo)
+    } catch (e) {
+      console.error("解析用户信息失败:", e)
+      localStorage.removeItem("userInfo")
+      return null
+    }
   },
 
   // 设置用户信息

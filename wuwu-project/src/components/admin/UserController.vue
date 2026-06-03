@@ -111,9 +111,11 @@ export default {
         async onDel(id) {
             try {
                 await adminRequest.delete(`/users/delete/${id}`);
+                this.$message.success('删除成功');
                 this.fetchTableData(); // 刷新数据
             } catch (error) {
                 console.error('删除失败:', error);
+                this.$message.error('删除失败，请稍后重试');
             }
         },
         async onSubmit() {

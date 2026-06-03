@@ -55,19 +55,23 @@ export default {
     async handleLogin() {
       this.$refs.form.validate(async (valid) => {
         if (valid) {
-          const response = await axios.post('http://localhost:7070/login', {
-          adminName: this.form.adminName,
-          password: this.form.password
-        })
-          if (response.data.code === 200) {
-            // 登录成功，保存token并跳转到首页
-            localStorage.setItem('adminToken', response.data.data);
-            console.log(localStorage.getItem('adminToken'));
-            this.$message.success('登录成功');
-            this.$router.push('/admin');
-          }
-          else{
-            response.data.msg && this.$message.error(response.data.msg);
+          try {
+            const response = await axios.post('http://localhost:7070/login', {
+              adminName: this.form.adminName,
+              password: this.form.password
+            });
+            if (response.data.code === 200) {
+              // 登录成功，保存token并跳转到首页
+              localStorage.setItem('adminToken', response.data.data);
+              console.log(localStorage.getItem('adminToken'));
+              this.$message.success('登录成功');
+              this.$router.push('/admin');
+            } else {
+              this.$message.error(response.data.msg || '登录失败，请检查账号密码');
+            }
+          } catch (error) {
+            console.error('管理员登录失败:', error);
+            this.$message.error('网络错误，请稍后重试');
           }
         }
       })
